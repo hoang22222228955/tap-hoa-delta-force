@@ -127,3 +127,33 @@
     -webkit-line-clamp: unset !important;
   }
 }
+
+
+/* V3.4 — Mobile account cards: keep the lower background aligned with the detail button. */
+@media (max-width: 767px), (max-width: 960px) and (max-height: 540px) and (pointer: coarse) {
+  body.df-page :is(#account-grid, #home-product-grid) .df-product-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    height: 100% !important;
+  }
+  body.df-page :is(#account-grid, #home-product-grid) .df-product-body {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    margin: 0 3px 3px !important;
+    padding: 9px 6px 10px !important;
+    background-position: right top, center !important;
+    background-size: 62% 100%, auto !important;
+  }
+  body.df-page :is(#account-grid, #home-product-grid) .df-product-bottom {
+    margin-top: auto !important;
+    padding-top: 8px !important;
+    gap: 8px !important;
+  }
+  body.df-page :is(#account-grid, #home-product-grid) .df-product-detail-link {
+    margin-top: 0 !important;
+    background: #061b17c9 !important;
+  }
+}
