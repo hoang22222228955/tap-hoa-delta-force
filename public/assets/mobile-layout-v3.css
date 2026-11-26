@@ -31,3 +31,79 @@
   body.df-page :is(#service-grid, #home-service-grid) .df-service-body .button { min-height: 40px !important; padding: 7px 4px !important; margin-top: 10px !important; font-size: 12px !important; }
   body.df-page :is(#service-grid, #home-service-grid) .df-service-code { font-size: 10px !important; }
 }
+
+/* V3.1 — Repair product detail on mobile only. */
+@media (max-width: 767px), (max-width: 960px) and (max-height: 540px) and (pointer: coarse) {
+  body.df-page:is([data-page="accounts"], [data-page="home"]) #product-modal[open] {
+    --product-top: calc(6px + env(safe-area-inset-top, 0px));
+    --product-right: calc(6px + env(safe-area-inset-right, 0px));
+    --product-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+    --product-left: calc(6px + env(safe-area-inset-left, 0px));
+    --buy-height: 48px; --buy-padding-block: 8px; --buy-padding-inline: 12px;
+    --buy-bar-height: calc(var(--buy-height) + 2 * var(--buy-padding-block) + 1px);
+    position: fixed; inset: var(--product-top) var(--product-right) var(--product-bottom) var(--product-left);
+    display: block; width: auto; height: auto; max-width: none; max-height: none;
+    margin: 0; padding: 0; overflow: hidden auto; overscroll-behavior: contain;
+    scroll-padding-bottom: var(--buy-bar-height); border-color: #35ed9b45; border-radius: 8px;
+  }
+  body.df-page:has(#product-modal[open]) { overflow: hidden; }
+  body.df-page:is([data-page="accounts"], [data-page="home"]) #product-modal[open] .modal-close {
+    position: fixed; top: calc(var(--product-top) + 8px); right: calc(var(--product-right) + 8px);
+    z-index: 20 !important; width: 40px; height: 40px; border-radius: 6px; touch-action: manipulation;
+  }
+  .df-page #product-modal .modal-product-art {
+    display: block; min-width: 0; min-height: 0; padding: 8px 10px 12px; overflow: hidden;
+    border: 0; border-bottom: 1px solid #35ed9b35; background: #07171d;
+  }
+  .df-page #product-modal .modal-product-art::before,
+  .df-page #product-modal .modal-product-art::after { content: none; display: none; }
+  .df-page #product-modal .modal-gallery-shell { display: flex; flex-direction: column; gap: 9px; width: 100%; min-width: 0; }
+  .df-page #product-modal .modal-gallery-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+  .df-page #product-modal .modal-gallery-meta {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 40px;
+    padding-right: 48px; color: #b5d4cc; font-size: 11px; font-weight: 600; line-height: 1.35;
+  }
+  .df-page #product-modal .modal-gallery-meta span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .df-page #product-modal .modal-gallery-meta strong { flex: none; color: #ffd064; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .df-page #product-modal .modal-gallery-main {
+    display: block; width: 100%; height: auto; min-width: 0; min-height: 0; max-height: 48vh; max-height: 48dvh;
+    object-fit: contain; object-position: center; border: 1px solid #35ed9b40; border-radius: 4px; background: #03090c;
+  }
+  .df-page #product-modal .modal-gallery-nav {
+    position: absolute; top: calc(48px + (100% - 48px) / 2); z-index: 2; display: grid; place-items: center;
+    width: 36px; height: 44px; padding: 0; transform: translateY(-50%); border: 1px solid #35ed9b65;
+    border-radius: 5px; color: #effff8; background: #07171de8; font: 400 28px/1 Arial, sans-serif; touch-action: manipulation;
+  }
+  .df-page #product-modal .modal-gallery-prev { left: 5px; }
+  .df-page #product-modal .modal-gallery-next { right: 5px; }
+  .df-page #product-modal .modal-gallery-nav:disabled { display: none; }
+  .df-page #product-modal .modal-gallery-strip {
+    display: flex; gap: 7px; width: 100%; min-width: 0; overflow-x: auto; overflow-y: hidden;
+    padding: 2px 1px 4px; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #367364 #07171d;
+  }
+  .df-page #product-modal .modal-gallery-strip:not(:has(.modal-gallery-thumb:nth-child(2))) { display: none; }
+  .df-page #product-modal .modal-gallery-thumb {
+    flex: 0 0 74px; width: 74px; height: 52px; min-width: 0; padding: 2px; overflow: hidden;
+    border: 1px solid #477367; border-radius: 4px; background: #071116; opacity: .72;
+  }
+  .df-page #product-modal .modal-gallery-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .df-page #product-modal .modal-gallery-thumb.is-current { opacity: 1; border-color: #35ed9b; box-shadow: 0 0 0 1px #35ed9b; }
+  .df-page #product-modal .modal-gallery-empty { display: grid; place-items: center; min-height: 110px; padding-top: 40px; color: #b5d4cc; font-size: 13px; }
+  body.df-page:is([data-page="accounts"], [data-page="home"]) #product-modal[open] .modal-content {
+    padding: 15px 14px calc(16px + var(--buy-bar-height)); min-width: 0; overflow-wrap: anywhere;
+  }
+  .df-page #product-modal .modal-content .eyebrow { font-size: 11px; line-height: 1.4; }
+  .df-page #product-modal .modal-content h2 { margin: 8px 0; font-size: clamp(21px, 5.6vw, 26px); line-height: 1.2; letter-spacing: -.01em; }
+  .df-page #product-modal .modal-price { font-size: 24px; line-height: 1.3; margin-bottom: 8px; }
+  .df-page #product-modal .modal-specs { margin: 13px 0; padding: 12px 0; gap: 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  body.df-page:is([data-page="accounts"], [data-page="home"]) #product-modal[open] .modal-content::after {
+    content: ""; position: fixed; z-index: 9;
+    inset: auto calc(var(--product-right) + 1px) calc(var(--product-bottom) + 1px) calc(var(--product-left) + 1px);
+    height: var(--buy-bar-height); box-sizing: border-box; border-top: 1px solid #35ed9b40; background: #0a1b28; pointer-events: none;
+  }
+  body.df-page:is([data-page="accounts"], [data-page="home"]) #product-modal[open] #modal-buy {
+    position: fixed; z-index: 10;
+    inset: auto calc(var(--product-right) + var(--buy-padding-inline) + 1px) calc(var(--product-bottom) + var(--buy-padding-block) + 1px) calc(var(--product-left) + var(--buy-padding-inline) + 1px);
+    width: auto; min-height: var(--buy-height); margin: 0; border-radius: 5px; font-size: 14px; box-shadow: none;
+  }
+}

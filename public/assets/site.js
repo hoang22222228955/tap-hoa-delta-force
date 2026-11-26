@@ -57,6 +57,8 @@
     return raw.map(value => String(value || '').trim()).filter(value => value && !seen.has(value) && seen.add(value)).slice(0, 21);
   }
 
+  const mobileProductLayout = () => window.matchMedia('(max-width: 767px), (max-width: 960px) and (max-height: 540px) and (pointer: coarse)').matches;
+
   function selectProductGallery(index) {
     const art = $('#modal-art');
     if (!art) return;
@@ -75,7 +77,15 @@
       const active = Number(button.dataset.galleryIndex) === next;
       button.classList.toggle('is-current', active);
       button.setAttribute('aria-current', active ? 'true' : 'false');
-      if (active) button.scrollIntoView({block:'nearest', inline:'nearest'});
+      if (active) {
+        if (mobileProductLayout()) {
+          const strip = button.parentElement;
+          const bounds = strip.getBoundingClientRect();
+          const thumb = button.getBoundingClientRect();
+          if (thumb.left < bounds.left) strip.scrollLeft += thumb.left - bounds.left;
+          else if (thumb.right > bounds.right) strip.scrollLeft += thumb.right - bounds.right;
+        } else button.scrollIntoView({block:'nearest', inline:'nearest'});
+      }
     });
     const previous = $('[data-gallery-step="-1"]', art);
     const following = $('[data-gallery-step="1"]', art);
@@ -668,6 +678,7 @@
     const imageCount = productGallerySources(product).length;
     set('modal-note', imageCount > 1 ? `Có ${imageCount} ảnh tham khảo. Giá và tình trạng có thể thay đổi theo kho; hãy hỏi shop để xác nhận trước khi chốt.` : 'Giá và tình trạng là thông tin tham khảo; hãy hỏi shop để nhận ảnh kho và điều kiện bàn giao mới nhất.');
     openDialog(modal);
+    if (mobileProductLayout()) modal.scrollTop = 0;
   }
 
   function contactMessage(type, item) {
