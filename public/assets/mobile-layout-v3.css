@@ -107,3 +107,10 @@
     width: auto; min-height: var(--buy-height); margin: 0; border-radius: 5px; font-size: 14px; box-shadow: none;
   }
 }
+
+/* V3.2 — Compact account cards; full descriptions remain in the detail modal. */
+@media (max-width: 767px), (max-width: 960px) and (max-height: 540px) and (pointer: coarse) {
+  body.df-page :is(#account-grid, #home-product-grid) .df-product-body > p { display: none !important; }
+  body.df-page :is(#account-grid, #home-product-grid) .df-product-body { min-height: 0 !important; }
+  body.df-page :is(#account-grid, #home-product-grid) .df-product-bottom { padding-top: 6px !important; gap: 7px !important; }
+}

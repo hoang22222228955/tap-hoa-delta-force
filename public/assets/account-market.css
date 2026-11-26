@@ -15,7 +15,7 @@ body.df-page[data-page="accounts"] .acc-list-heading h1 { margin: 0; color: var(
 .acc-all-button, .acc-change-group { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 10px 14px; border: 1px solid var(--acc-line); border-radius: 5px; color: var(--acc-accent); background: rgba(4, 26, 21, .8); font-size: 14px; line-height: 1.4; font-weight: 700; text-decoration: none; }
 .acc-all-button > span { padding-left: 9px; border-left: 1px solid var(--acc-line); }
 .acc-all-button:hover, .acc-change-group:hover { border-color: var(--acc-accent); background: rgba(10, 50, 37, .9); }
-body.df-page[data-page="accounts"] #account-tabs.acc-category-grid { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 16px !important; }
+body.df-page[data-page="accounts"] #account-tabs.acc-category-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; }
 .acc-group { display: flex; flex-direction: column; min-width: 0; padding: 3px; overflow: hidden; border: 1px solid var(--acc-line); border-radius: 8px; color: var(--acc-text); background: var(--df-garena-news-frame-pc) center / 100% 100% no-repeat; text-decoration: none; transition: transform .18s, border-color .18s; -webkit-tap-highlight-color: transparent; }
 .acc-group:hover { transform: translateY(-3px); border-color: var(--acc-accent); }
 .acc-group-art { position: relative; display: block; isolation: isolate; overflow: hidden; width: 100%; aspect-ratio: 1.48; background: #061611; border-radius: 5px 5px 0 0; }
@@ -56,8 +56,33 @@ body.df-page[data-page="accounts"] .acc-empty { display: flex; flex-direction: c
 .acc-empty-contact { min-height: 44px; margin-top: 8px; padding: 10px 16px; border: 1px solid var(--acc-line); border-radius: 5px; color: var(--acc-accent); background: rgba(5, 32, 24, .7); font-size: 14px; cursor: pointer; }
 body.df-page[data-page="accounts"] .acc-market-section [hidden] { display: none !important; }
 body.df-page[data-page="accounts"] .acc-market-section :is(a, button, input, select):focus-visible { outline: 2px solid var(--acc-accent); outline-offset: 4px; }
-@media (max-width: 1050px) and (min-width: 768px) {
-  body.df-page[data-page="accounts"] #account-tabs.acc-category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+/* V3.2 — Desktop: three landscape category cards per row. */
+@media (min-width: 960px) {
+  body.df-page[data-page="accounts"] #account-tabs.acc-category-grid { gap: 18px !important; }
+  #account-tabs.acc-category-grid .acc-group {
+    display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    min-height: 158px; padding: 3px; align-items: stretch;
+    background: #07191d; border-radius: 8px;
+  }
+  #account-tabs.acc-category-grid .acc-group-art {
+    width: 100%; height: 100%; min-height: 150px; aspect-ratio: auto; border-radius: 5px 0 0 5px;
+  }
+  #account-tabs.acc-category-grid .acc-group-content { min-width: 0; padding: 14px 12px 11px; border-radius: 0 5px 5px 0; }
+  #account-tabs.acc-category-grid .acc-group-name { font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+  #account-tabs.acc-category-grid .acc-group-description { min-height: 0; margin-top: 7px; font-size: 13px; line-height: 1.45; }
+  #account-tabs.acc-category-grid .acc-group-cover { left: 10px; right: 7px; bottom: 13px; gap: 5px; }
+  #account-tabs.acc-category-grid .acc-group-cover > span { font-size: 9px; }
+  #account-tabs.acc-category-grid .acc-group-cover strong { font-size: clamp(16px, 1.5vw, 21px); }
+  #account-tabs.acc-category-grid .acc-group-watermark { left: 10px; top: 11px; font-size: 9px; }
+  #account-tabs.acc-category-grid .acc-group-footer { margin-top: 10px; padding-top: 9px; flex-wrap: wrap; gap: 4px 8px; }
+  #account-tabs.acc-category-grid .acc-group-action::after { content: " ›"; }
+}
+/* Tablet / narrow desktop: keep three columns with wide cover banners. */
+@media (max-width: 959px) and (min-width: 768px) {
+  #account-tabs.acc-category-grid .acc-group-art { aspect-ratio: 2.2; }
+  #account-tabs.acc-category-grid .acc-group-content { padding: 12px; }
+  #account-tabs.acc-category-grid .acc-group-description { min-height: 0; }
+  #account-tabs.acc-category-grid .acc-group-footer { margin-top: 10px; padding-top: 9px; }
 }
 @media (max-width: 767px) {
   .acc-market-section { padding: 20px 0 32px; }
