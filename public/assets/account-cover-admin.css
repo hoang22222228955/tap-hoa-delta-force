@@ -1,0 +1,11 @@
+.account-cover-help { margin: 8px 0 18px; font-size: 14px; line-height: 1.6; }
+.account-cover-admin-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.account-cover-admin-card { display: flex; min-width: 0; flex-direction: column; gap: 9px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--pale); }
+.account-cover-admin-image { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; border: 1px solid var(--line); border-radius: 7px; background: #071c19; }
+.account-cover-admin-label { font-size: 15px; font-weight: 700; }
+.account-cover-url { font-size: 13px; }
+.account-cover-upload-label { font-size: 12px; color: var(--muted); }
+.account-cover-file { padding: 8px; font-size: 12px; }
+.account-cover-upload-status { min-height: 34px; font-size: 12px; line-height: 1.4; }
+@media (max-width: 1000px) { .account-cover-admin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .account-cover-admin-grid { grid-template-columns: 1fr; } }

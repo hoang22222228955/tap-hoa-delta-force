@@ -1,0 +1,33 @@
+/* Phone layout updates. Existing background and frame artwork remain in site.css. */
+@media (max-width: 767px) {
+  body.df-page[data-page="home"] .home-hero .page-hero-copy,
+  body.df-page[data-page="home"] .home-hero .df-hero-ground { display: none !important; }
+  body.df-page[data-page="home"] .home-hero { min-height: 0 !important; padding-block: 0 !important; }
+  body.df-page[data-page="home"] .home-hero-shell { display: block !important; }
+  body.df-page[data-page="home"] .df-hero-showcase { width: 100% !important; max-width: 100% !important; margin: 18px 0 24px !important; }
+  body.df-page[data-page="accounts"] #account-grid,
+  body.df-page[data-page="home"] #home-product-grid,
+  body.df-page[data-page="services"] #service-grid,
+  body.df-page[data-page="home"] #home-service-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  body.df-page :is(#account-grid, #home-product-grid) .df-product-body { min-height: 145px !important; padding: 10px 9px !important; }
+  body.df-page :is(#account-grid, #home-product-grid) .df-product-eyebrow { font-size: 10px !important; line-height: 1.4 !important; }
+  body.df-page :is(#account-grid, #home-product-grid) .df-product-body h3 { min-height: 38px !important; margin: 6px 0 9px !important; font-size: 14px !important; line-height: 1.35 !important; letter-spacing: -.01em !important; }
+  body.df-page :is(#account-grid, #home-product-grid) .df-product-price { font-size: 16px !important; line-height: 1.3 !important; }
+  body.df-page :is(#account-grid, #home-product-grid) .df-product-bottom { flex-direction: column !important; align-items: stretch !important; gap: 9px !important; margin-top: auto !important; padding-top: 12px !important; }
+  body.df-page :is(#account-grid, #home-product-grid) .df-product-detail-link { display: flex !important; align-self: stretch !important; align-items: center !important; justify-content: center !important; width: 100% !important; min-width: 0 !important; min-height: 40px !important; margin-right: 0 !important; padding: 7px 3px !important; border: 1px solid #35ed9b55 !important; border-radius: 4px !important; color: #6ef0ad !important; background: #061b1788 !important; font-size: 12px !important; line-height: 1.35 !important; }
+  body.df-page :is(#account-grid, #home-product-grid) .df-product-detail-link::before,
+  body.df-page :is(#account-grid, #home-product-grid) .df-product-detail-link::after { content: none !important; }
+  body.df-page :is(#account-grid, #home-product-grid) .df-product-stock { padding: 4px 6px !important; font-size: 9px !important; }
+  body.df-page :is(#service-grid, #home-service-grid) .df-service-card { min-width: 0 !important; }
+  body.df-page :is(#service-grid, #home-service-grid) .df-service-body { display: flex !important; flex: 1 !important; flex-direction: column !important; padding: 11px 9px !important; background: linear-gradient(90deg,#07191de8,#07191c88),url("card-topography.svg") right center/80% 100% no-repeat,#07191d !important; }
+  body.df-page :is(#service-grid, #home-service-grid) .df-service-body h3 { min-height: 38px !important; margin: 0 0 8px !important; color: #effaf5 !important; font-size: 14px !important; line-height: 1.35 !important; }
+  body.df-page :is(#service-grid, #home-service-grid) .df-service-body p { font-size: 12px !important; line-height: 1.5 !important; }
+  body.df-page :is(#service-grid, #home-service-grid) .df-service-price { margin-top: auto !important; padding-top: 12px !important; overflow-wrap: anywhere !important; font-size: 15px !important; line-height: 1.3 !important; }
+  body.df-page :is(#service-grid, #home-service-grid) .df-service-body .button { min-height: 40px !important; padding: 7px 4px !important; margin-top: 10px !important; font-size: 12px !important; }
+  body.df-page :is(#service-grid, #home-service-grid) .df-service-code { font-size: 10px !important; }
+}

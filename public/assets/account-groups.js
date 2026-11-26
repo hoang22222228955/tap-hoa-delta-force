@@ -2,11 +2,12 @@
   'use strict';
 
   const groups = Object.freeze([
-    { id: 'xu', name: 'Acc xu', cover: 'XU TƯƠI', tag: 'TỔNG HỢP CÁC MỐC XU', description: 'Toàn bộ danh mục acc xu.', image: 'coins.jpg', icon: 'coins', href: 'acc-xu.html' },
-    { id: 'reg', name: 'Acc reg', cover: 'REG SKIN', tag: 'KHO SKIN ĐẶC VỤ', description: 'Tài khoản Reg Skin.', image: 'reg.jpg', icon: 'layers', href: 'acc-reg.html' },
-    { id: 'mid', name: 'Acc tầm trung', cover: 'TẦM TRUNG', tag: 'CHUYÊN CHẾ ĐỘ OP', description: 'Tài khoản chế độ OP.', image: 'mid.jpg', icon: 'target', href: 'acc-tam-trung.html' },
-    { id: 'high', name: 'Acc tầm cao', cover: 'TẦM CAO', tag: 'PHÂN KHÚC 1M – 10M', description: 'Danh mục acc 1M–10M.', image: 'high.jpg', icon: 'diamond', href: 'acc-tam-cao.html' },
-    { id: 'limited', name: 'Skin Limited', cover: 'LIMITED', tag: 'BỘ SƯU TẬP GIỚI HẠN', description: 'Tài khoản có skin giới hạn.', image: 'reg.jpg', icon: 'spark', href: 'skin-limited.html' }
+    { id: 'xu', name: 'Acc xu', cover: 'XU TƯƠI', tag: 'TỔNG HỢP CÁC MỐC XU', description: 'Toàn bộ danh mục acc xu.', image: 'coins.jpg', href: 'acc-xu.html' },
+    { id: 'reg', name: 'Acc reg', cover: 'REG SKIN', tag: 'KHO SKIN ĐẶC VỤ', description: 'Tài khoản Reg Skin.', image: 'reg.jpg', href: 'acc-reg.html' },
+    { id: 'mid', name: 'Acc tầm trung', cover: 'TẦM TRUNG', tag: 'CHUYÊN CHẾ ĐỘ OP', description: 'Tài khoản chế độ OP.', image: 'mid.jpg', href: 'acc-tam-trung.html' },
+    { id: 'high', name: 'Acc tầm cao', cover: 'TẦM CAO', tag: 'PHÂN KHÚC 1M – 10M', description: 'Danh mục acc 1M–10M.', image: 'high.jpg', href: 'acc-tam-cao.html' },
+    { id: 'limited', name: 'Skin Limited', cover: 'LIMITED', tag: 'BỘ SƯU TẬP GIỚI HẠN', description: 'Tài khoản có skin giới hạn.', image: 'limited.jpg', href: 'skin-limited.html' },
+    { id: 'valuation', name: 'Định giá tài khoản', cover: 'ĐỊNH GIÁ', tag: 'TƯ VẤN CÙNG SHOP', description: 'Trao đổi và định giá tài khoản.', image: 'valuation.jpg', href: 'dinh-gia-tai-khoan.html' }
   ]);
 
   function normalize(value) {
@@ -27,7 +28,7 @@
   }
 
   function groupFor(item, catalog) {
-    if (isValuation(item, catalog)) return null;
+    if (isValuation(item, catalog)) return 'valuation';
     const text = categoryText(item.category, catalog);
     // Match the category, not the price or words in an account's description.
     if (/\bxu(?:\d+[a-z]*)?\b/.test(text)) return 'xu';
@@ -41,7 +42,7 @@
   }
 
   function visibleProducts(catalog) {
-    return (catalog.products || []).filter(item => item && item.category !== 'service' && !isValuation(item, catalog));
+    return (catalog.products || []).filter(item => item && item.category !== 'service');
   }
 
   function summary(catalog) {
@@ -86,24 +87,18 @@
     return [...entries.values()].filter(entry => groupFor({ category: entry.id }, catalog) === 'xu');
   }
 
-  function icon(name) {
-    const paths = {
-      coins: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
-      layers: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
-      target: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
-      diamond: '<path d="m7 4-5 6 10 12 10-12-5-6H7Zm-5 6h20M7 4l5 18 5-18M7 4l5 6 5-6"/>',
-      spark: '<path d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3Z"/><path d="M20 2v4m-2-2h4"/>'
-    };
-    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${paths[name] || paths.layers}</svg>`;
+  function coverFor(group, catalog) {
+    const custom = String(catalog.settings?.accountGroupCovers?.[group.id] || '').trim();
+    const valid = /^(?:https?:\/\/|\/?images\/|assets\/acc-groups\/)/i.test(custom);
+    return valid ? custom : window.DF_ACCOUNT_COVERS?.[group.id] || `assets/acc-groups/${group.image}`;
   }
 
   function cardsMarkup(catalog, active, escapeHTML) {
     const { counts } = summary(catalog);
-    return groups.map(group => `<a class="acc-group acc-group--${group.id}" href="${group.href}" data-account-group-link="${group.id}" aria-label="${escapeHTML(group.name)}, ${counts[group.id]} tài khoản">
+    return groups.map(group => `<a class="acc-group acc-group--${group.id}${catalog.settings?.accountGroupCovers?.[group.id] ? ' acc-group--custom' : ''}" href="${group.href}" data-account-group-link="${group.id}" aria-label="${escapeHTML(group.name)}, ${counts[group.id]} tài khoản">
       <span class="acc-group-art" aria-hidden="true">
-        <img src="assets/acc-groups/${group.image}" alt="" width="700" height="400" decoding="async">
+        <img src="${escapeHTML(coverFor(group, catalog))}" alt="" width="700" height="400" decoding="async">
         <span class="acc-group-watermark">DELTA FORCE</span>
-        <span class="acc-group-icon">${icon(group.icon)}</span>
         <span class="acc-group-cover"><span>${escapeHTML(group.tag)}</span><strong>${escapeHTML(group.cover)}</strong></span>
       </span>
       <span class="acc-group-content">
@@ -114,5 +109,5 @@
     </a>`).join('');
   }
 
-  window.DFAccountGroups = Object.freeze({ groups, normalize, groupFor, isValuation, visibleProducts, summary, resolveGroup, pageFor, filter, matchesSearch, xuCategories, cardsMarkup });
+  window.DFAccountGroups = Object.freeze({ groups, normalize, groupFor, isValuation, visibleProducts, summary, resolveGroup, pageFor, filter, matchesSearch, xuCategories, coverFor, cardsMarkup });
 })();

@@ -35,6 +35,10 @@ window.DELTA_CATALOG = {
         "name": "SKIN LIMITED"
       },
       {
+        "id": "valuation",
+        "name": "ĐỊNH GIÁ TÀI KHOẢN"
+      },
+      {
         "id": "service",
         "name": "DỊCH VỤ"
       }
@@ -106,7 +110,8 @@ window.DELTA_CATALOG = {
     "giftHeroType": "video",
     "giftHeroVideo": "https://www.tiktok.com/@phi_hng8/video/7686838780212317461",
     "facebook": "https://www.facebook.com/",
-    "tiktok": "https://www.tiktok.com/@phi_hng8"
+    "tiktok": "https://www.tiktok.com/@phi_hng8",
+    "accountGroupCovers": {}
   },
   "products": [
     {
