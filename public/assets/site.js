@@ -6,7 +6,6 @@
     page: document.body.dataset.page || 'home',
     accountCategory: 'all',
     accountSubcategory: 'all',
-    accountGroupInitialized: false,
     accountPage: 1,
     servicePage: 1,
     newsCategory: 'all',
@@ -412,18 +411,19 @@
 
   function renderAccountTabs() {
     const tabs = $('#account-tabs');
-    if (!tabs) return;
     const inventory = window.DFAccountGroups;
     if (inventory) {
-      if (!state.accountGroupInitialized) {
+      state.accountCategory = inventory.resolveGroup(document.body.dataset.accountGroup || 'all', state.catalog);
+      if (tabs && !document.body.dataset.accountGroup) {
         const params = new URLSearchParams(window.location.search);
-        state.accountCategory = inventory.resolveGroup(params.get('group') || params.get('category'), state.catalog);
-        state.accountGroupInitialized = true;
+        const legacy = params.get('group') || params.get('category');
+        if (legacy) {
+          window.location.replace(inventory.pageFor(legacy, state.catalog));
+          return;
+        }
       }
       const totals = inventory.summary(state.catalog);
-      tabs.innerHTML = inventory.cardsMarkup(state.catalog, state.accountCategory, escapeHTML);
-      const allButton = $('#account-all');
-      if (allButton) allButton.setAttribute('aria-pressed', String(state.accountCategory === 'all'));
+      if (tabs) tabs.innerHTML = inventory.cardsMarkup(state.catalog, 'all', escapeHTML);
       $$('[data-account-total]').forEach(node => { node.textContent = totals.total.toLocaleString('vi-VN'); });
       const subcategory = $('#account-subcategory');
       const subcategoryField = $('#account-subcategory-field');
@@ -436,6 +436,7 @@
       }
       return;
     }
+    if (!tabs) return;
     const groups = state.catalog.categories.filter(category => category.kind === 'account' || !category.kind);
     const all = [{ id: 'all', name: 'TẤT CẢ ACC' }, ...groups];
     tabs.innerHTML = all.map(item => `<button class="df-tab${state.accountCategory === item.id ? ' active' : ''}" type="button" data-account-category="${escapeHTML(item.id)}" aria-pressed="${state.accountCategory === item.id}">${escapeHTML(item.name)}</button>`).join('');
@@ -445,24 +446,6 @@
       renderAccountTabs();
       renderAccounts();
     }));
-  }
-
-  function selectAccountGroup(group) {
-    const inventory = window.DFAccountGroups;
-    if (!inventory) return;
-    state.accountCategory = inventory.resolveGroup(group, state.catalog);
-    state.accountSubcategory = 'all';
-    state.accountPage = 1;
-    renderAccountTabs();
-    renderAccounts();
-    const url = new URL(window.location.href);
-    url.searchParams.delete('category');
-    if (state.accountCategory === 'all') url.searchParams.delete('group');
-    else url.searchParams.set('group', state.accountCategory);
-    window.history.replaceState(null, '', url);
-    const heading = $('#account-list-title');
-    heading?.focus({ preventScroll: true });
-    $('#account-list')?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'instant' : 'smooth', block: 'start' });
   }
 
   function renderPagination(nav, total, page, onPage, scrollTarget) {
@@ -792,15 +775,6 @@
     const sort = $('#account-sort');
     if (search) search.addEventListener('input', () => { state.accountPage = 1; renderAccounts(); });
     if (sort) sort.addEventListener('change', () => { state.accountPage = 1; renderAccounts(); });
-    $('#account-tabs')?.addEventListener('click', event => {
-      const button = event.target.closest('[data-account-category]');
-      if (button && window.DFAccountGroups) selectAccountGroup(button.dataset.accountCategory);
-    });
-    $('#account-all')?.addEventListener('click', () => selectAccountGroup('all'));
-    $('#account-back-to-groups')?.addEventListener('click', () => {
-      $('#account-groups-title')?.focus({ preventScroll: true });
-      $('#account-groups')?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'instant' : 'smooth', block: 'start' });
-    });
     $('#account-subcategory')?.addEventListener('change', event => {
       state.accountSubcategory = event.target.value;
       state.accountPage = 1;

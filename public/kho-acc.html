@@ -6,7 +6,7 @@
   <title>Tạp Hóa Delta Force | Kho acc</title>
   <link rel="icon" href="favicon.svg?v=26" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Kanit:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/site.css?v=26">
   <link rel="stylesheet" href="assets/mobile-ui.css?v=20261116-2">
-  <link rel="stylesheet" href="assets/account-market.css?v=20261126-1">
+  <link rel="stylesheet" href="assets/account-market.css?v=20261126-2">
 </head>
 <body class="df-page" data-page="accounts">
   <a class="skip-link" href="#main-content">Đến nội dung chính</a>
@@ -14,44 +14,12 @@
   <header class="site-header"><div class="shell nav-row"><a class="brand" href="index.html" aria-label="Về trang chủ"><img class="site-logo" src="assets/logo-tap-hoa-delta-force.png?v=22" width="600" height="225" alt="Tạp Hóa Delta Force"></a><nav class="main-nav" id="main-nav" aria-label="Điều hướng chính"><a data-page-link="home" href="index.html">Trang chủ</a><a data-page-link="accounts" href="kho-acc.html">Kho acc</a><a data-page-link="services" href="dich-vu.html">Dịch vụ</a><a data-page-link="giftcode" href="giftcode.html">Giftcode</a><a data-page-link="news" href="tin-tuc.html">Tin tức</a></nav><div class="nav-actions"><button class="icon-button" id="theme-toggle" type="button" aria-label="Chuyển giao diện sáng tối">◐</button><button class="button button-small button-blue" data-contact="general" type="button"><span class="zalo-pill">Zalo</span> Liên hệ</button><button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Mở menu" aria-controls="main-nav" aria-expanded="false">☰</button></div></div></header>
 
   <main id="main-content">
-    <section class="acc-hero" aria-labelledby="acc-page-title">
+    <section class="acc-market-section" aria-labelledby="account-groups-title">
       <div class="shell">
         <nav class="acc-breadcrumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Kho acc</span></nav>
-        <div class="acc-hero-layout">
-          <div class="acc-hero-copy">
-            <div class="acc-kicker"><span></span> SHOP DELTA FORCE</div>
-            <h1 id="acc-page-title">KHO ACC <span>DELTA FORCE</span></h1>
-            <p>Từ xu tươi đến kho skin. Chọn acc theo cách bạn chơi.</p>
-          </div>
-          <div class="acc-hero-total"><span>TỔNG KHO</span><strong data-account-total>…</strong><span>tài khoản đang hiển thị</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="acc-market-section" id="account-groups" aria-labelledby="account-groups-title">
-      <div class="shell">
-        <div class="acc-categories-heading">
-          <div><h2 id="account-groups-title" tabindex="-1">Chọn nhóm acc</h2><p>Chọn nhóm phù hợp để khám phá kho.</p></div>
-          <button class="acc-all-button" id="account-all" type="button" aria-pressed="true" aria-controls="account-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/></svg>Tất cả acc <span data-account-total>…</span></button>
-        </div>
-        <div class="acc-category-grid" id="account-tabs" role="group" aria-label="Chọn nhóm tài khoản"></div>
-        <noscript><p>Hãy bật JavaScript để xem các danh mục và tài khoản trong kho.</p></noscript>
-
-        <div class="acc-list" id="account-list">
-          <div class="acc-list-heading"><div><div class="acc-kicker">KHO TÀI KHOẢN</div><h2 id="account-list-title" tabindex="-1">Tất cả tài khoản</h2><p id="account-list-note">Tìm tài khoản phù hợp với cách bạn chơi.</p></div><button class="acc-change-group" id="account-back-to-groups" type="button">Đổi nhóm acc</button></div>
-          <div class="acc-toolbar">
-            <label class="acc-search-field" for="account-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only">Tìm trong kho acc</span><input id="account-search" type="search" placeholder="Tìm mã acc, tên, skin, mốc xu…" autocomplete="off"></label>
-            <label class="acc-select-field" for="account-subcategory" id="account-subcategory-field" hidden><span class="sr-only">Lọc mốc xu</span><select id="account-subcategory" aria-label="Lọc mốc xu"><option value="all">Tất cả mốc xu</option></select><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></label>
-            <label class="acc-select-field" for="account-sort"><span class="sr-only">Sắp xếp</span><select id="account-sort" aria-label="Sắp xếp"><option value="featured">Sắp xếp: Đề xuất</option><option value="price-asc">Giá: Thấp đến cao</option><option value="price-desc">Giá: Cao đến thấp</option><option value="name">Tên: A–Z</option></select><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></label>
-          </div>
-          <div class="acc-result-row"><div class="df-result" id="account-result" role="status" aria-live="polite" aria-atomic="true"></div><button class="acc-reset" id="account-reset" type="button" hidden>Xóa bộ lọc</button></div>
-          <div class="df-product-grid" id="account-grid"></div>
-          <div class="df-empty acc-empty" id="account-empty" hidden><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="12" width="30" height="29" rx="4"/><path d="M17 12V8a7 7 0 0 1 14 0v4M18 24h12m-9 7h6"/></svg><strong>Chưa có acc phù hợp.</strong><span>Thử xóa bộ lọc hoặc chọn một nhóm acc khác.</span><button class="acc-empty-contact" data-contact="general" type="button">Nhờ shop tìm acc</button></div>
-          <nav class="df-pagination" id="account-pagination" aria-label="Trang kho acc" hidden></nav>
-          <p class="acc-stock-note">Ảnh và giá dùng để tham khảo. Shop xác nhận tình trạng tài khoản trước khi giao dịch.</p>
-        </div>
-
-        <aside class="acc-help"><div class="acc-help-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0v5a3 3 0 0 1-3 3h-3"/><rect x="2" y="11" width="5" height="7" rx="2"/><rect x="17" y="11" width="5" height="7" rx="2"/><path d="M11 20h3"/></svg></div><div><h2>Chưa chọn được acc phù hợp?</h2><p>Nhắn shop nhu cầu và ngân sách để được tư vấn.</p></div><button class="acc-help-button" data-contact="general" type="button"><span class="zalo-pill">Zalo</span> Nhắn shop</button></aside>
+        <div class="acc-categories-heading"><h1 id="account-groups-title">Chọn nhóm acc</h1><a class="acc-all-button" id="account-all" href="tat-ca-acc.html">Tất cả acc <span data-account-total>…</span></a></div>
+        <div class="acc-category-grid" id="account-tabs" role="navigation" aria-label="Danh mục tài khoản"></div>
+        <noscript><p>Hãy bật JavaScript để xem các danh mục. Bạn cũng có thể mở <a href="tat-ca-acc.html">tất cả acc</a>.</p></noscript>
       </div>
     </section>
   </main>
@@ -67,6 +35,6 @@
   <button class="floating-zalo" data-contact="general" type="button" aria-label="Liên hệ qua Zalo"><span class="zalo-pill">Zalo</span></button>
   <dialog class="modal product-modal" id="product-modal" aria-labelledby="modal-title"><button class="modal-close" type="button" data-close-modal aria-label="Đóng">×</button><div class="modal-product-art" id="modal-art"></div><div class="modal-content"><div class="eyebrow" id="modal-category"></div><h2 id="modal-title"></h2><div class="modal-price" id="modal-price"></div><p id="modal-description"></p><dl class="modal-specs"><dt>Mã sản phẩm</dt><dd id="modal-code"></dd><dt>Tình trạng</dt><dd id="modal-status"></dd><dt>Hình thức</dt><dd>Trao đổi qua Zalo</dd></dl><p class="modal-note" id="modal-note"></p><button class="button button-blue full-button" id="modal-buy" type="button"><span class="zalo-pill">Zalo</span> Hỏi mua mục này</button></div></dialog>
   <dialog class="modal contact-modal" id="contact-modal" aria-labelledby="contact-title"><button class="modal-close" type="button" data-close-modal aria-label="Đóng">×</button><div class="eyebrow">READY TO CHAT / ZALO</div><h2 id="contact-title">Trao đổi với shop</h2><p>Kiểm tra nội dung tin nhắn, sau đó bấm mở Zalo. Nhắn tin cho nhân viên chăm sóc khách hàng .</p><label class="sr-only" for="contact-text">Nội dung tin nhắn</label><textarea id="contact-text" spellcheck="false"></textarea><div class="contact-actions"><button class="button button-outline" id="copy-contact" type="button">Sao chép nội dung</button><a class="button button-blue" id="open-zalo" href="https://zalo.me/84394781498" target="_blank" rel="noopener noreferrer"><span class="zalo-pill">Zalo</span> Mở Zalo shop</a></div><div class="contact-status" id="contact-status" role="status" aria-live="polite" hidden></div></dialog>
-  <script src="/api/catalog.js"></script><script src="assets/data.js?v=26"></script><script src="assets/account-groups.js?v=20261126-1"></script><script src="assets/site.js?v=20261126-1"></script>
+  <script src="/api/catalog.js"></script><script src="assets/data.js?v=26"></script><script src="assets/account-groups.js?v=20261126-2"></script><script src="assets/site.js?v=20261126-2"></script>
 </body>
 </html>
