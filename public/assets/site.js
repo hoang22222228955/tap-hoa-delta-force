@@ -5,6 +5,8 @@
     catalog: window.DF.load(),
     page: document.body.dataset.page || 'home',
     accountCategory: 'all',
+    accountSubcategory: 'all',
+    accountGroupInitialized: false,
     accountPage: 1,
     servicePage: 1,
     newsCategory: 'all',
@@ -411,6 +413,29 @@
   function renderAccountTabs() {
     const tabs = $('#account-tabs');
     if (!tabs) return;
+    const inventory = window.DFAccountGroups;
+    if (inventory) {
+      if (!state.accountGroupInitialized) {
+        const params = new URLSearchParams(window.location.search);
+        state.accountCategory = inventory.resolveGroup(params.get('group') || params.get('category'), state.catalog);
+        state.accountGroupInitialized = true;
+      }
+      const totals = inventory.summary(state.catalog);
+      tabs.innerHTML = inventory.cardsMarkup(state.catalog, state.accountCategory, escapeHTML);
+      const allButton = $('#account-all');
+      if (allButton) allButton.setAttribute('aria-pressed', String(state.accountCategory === 'all'));
+      $$('[data-account-total]').forEach(node => { node.textContent = totals.total.toLocaleString('vi-VN'); });
+      const subcategory = $('#account-subcategory');
+      const subcategoryField = $('#account-subcategory-field');
+      if (subcategory && subcategoryField) {
+        const categories = inventory.xuCategories(state.catalog);
+        if (!categories.some(item => String(item.id) === state.accountSubcategory)) state.accountSubcategory = 'all';
+        subcategory.innerHTML = '<option value="all">Tất cả mốc xu</option>' + categories.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.name)}</option>`).join('');
+        subcategory.value = state.accountSubcategory;
+        subcategoryField.hidden = state.accountCategory !== 'xu';
+      }
+      return;
+    }
     const groups = state.catalog.categories.filter(category => category.kind === 'account' || !category.kind);
     const all = [{ id: 'all', name: 'TẤT CẢ ACC' }, ...groups];
     tabs.innerHTML = all.map(item => `<button class="df-tab${state.accountCategory === item.id ? ' active' : ''}" type="button" data-account-category="${escapeHTML(item.id)}" aria-pressed="${state.accountCategory === item.id}">${escapeHTML(item.name)}</button>`).join('');
@@ -420,6 +445,24 @@
       renderAccountTabs();
       renderAccounts();
     }));
+  }
+
+  function selectAccountGroup(group) {
+    const inventory = window.DFAccountGroups;
+    if (!inventory) return;
+    state.accountCategory = inventory.resolveGroup(group, state.catalog);
+    state.accountSubcategory = 'all';
+    state.accountPage = 1;
+    renderAccountTabs();
+    renderAccounts();
+    const url = new URL(window.location.href);
+    url.searchParams.delete('category');
+    if (state.accountCategory === 'all') url.searchParams.delete('group');
+    else url.searchParams.set('group', state.accountCategory);
+    window.history.replaceState(null, '', url);
+    const heading = $('#account-list-title');
+    heading?.focus({ preventScroll: true });
+    $('#account-list')?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'instant' : 'smooth', block: 'start' });
   }
 
   function renderPagination(nav, total, page, onPage, scrollTarget) {
@@ -464,8 +507,13 @@
     if (!grid) return;
     const search = ($('#account-search')?.value || '').trim().toLocaleLowerCase('vi');
     const sort = $('#account-sort')?.value || 'featured';
-    let products = state.catalog.products.filter(item => state.accountCategory === 'all' || item.category === state.accountCategory);
-    if (search) products = products.filter(item => `${item.id} ${item.name} ${item.description} ${categoryLabel(item.category)}`.toLocaleLowerCase('vi').includes(search));
+    const inventory = window.DFAccountGroups;
+    let products = inventory
+      ? inventory.filter(state.catalog, state.accountCategory, state.accountSubcategory)
+      : state.catalog.products.filter(item => state.accountCategory === 'all' || item.category === state.accountCategory);
+    if (search) products = products.filter(item => inventory
+      ? inventory.matchesSearch(item, search, state.catalog)
+      : `${item.id} ${item.name} ${item.description} ${categoryLabel(item.category)}`.toLocaleLowerCase('vi').includes(search));
     products.sort((a, b) => {
       if (sort === 'price-asc') return (Number(a.price) || 0) - (Number(b.price) || 0);
       if (sort === 'price-desc') return (Number(b.price) || 0) - (Number(a.price) || 0);
@@ -476,7 +524,16 @@
     const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
     state.accountPage = Math.min(Math.max(1, state.accountPage), pages);
     const result = $('#account-result');
-    if (result) result.textContent = `${total} mục trong kho${pages > 1 ? ` · Trang ${state.accountPage}/${pages}` : ''}`;
+    if (result) result.textContent = `${total.toLocaleString('vi-VN')} ${inventory ? 'tài khoản' : 'mục trong kho'}${pages > 1 ? ` · Trang ${state.accountPage}/${pages}` : ''}`;
+    if (inventory) {
+      const selected = inventory.groups.find(group => group.id === state.accountCategory);
+      const title = $('#account-list-title');
+      if (title) title.textContent = selected?.name || 'Tất cả tài khoản';
+      const note = $('#account-list-note');
+      if (note) note.textContent = selected?.description || 'Tìm tài khoản phù hợp với cách bạn chơi.';
+      const reset = $('#account-reset');
+      if (reset) reset.hidden = !search && sort === 'featured' && state.accountSubcategory === 'all';
+    }
     const empty = $('#account-empty');
     if (empty) empty.hidden = total > 0;
     grid.innerHTML = products.slice((state.accountPage - 1) * PAGE_SIZE, state.accountPage * PAGE_SIZE).map(productCard).join('');
@@ -735,6 +792,30 @@
     const sort = $('#account-sort');
     if (search) search.addEventListener('input', () => { state.accountPage = 1; renderAccounts(); });
     if (sort) sort.addEventListener('change', () => { state.accountPage = 1; renderAccounts(); });
+    $('#account-tabs')?.addEventListener('click', event => {
+      const button = event.target.closest('[data-account-category]');
+      if (button && window.DFAccountGroups) selectAccountGroup(button.dataset.accountCategory);
+    });
+    $('#account-all')?.addEventListener('click', () => selectAccountGroup('all'));
+    $('#account-back-to-groups')?.addEventListener('click', () => {
+      $('#account-groups-title')?.focus({ preventScroll: true });
+      $('#account-groups')?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'instant' : 'smooth', block: 'start' });
+    });
+    $('#account-subcategory')?.addEventListener('change', event => {
+      state.accountSubcategory = event.target.value;
+      state.accountPage = 1;
+      renderAccounts();
+    });
+    $('#account-reset')?.addEventListener('click', () => {
+      if (search) search.value = '';
+      if (sort) sort.value = 'featured';
+      state.accountSubcategory = 'all';
+      const subcategory = $('#account-subcategory');
+      if (subcategory) subcategory.value = 'all';
+      state.accountPage = 1;
+      renderAccounts();
+      search?.focus();
+    });
   }
 
   function renderAll() {

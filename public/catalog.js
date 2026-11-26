@@ -31,6 +31,10 @@ window.DELTA_CATALOG = {
         "name": "ACC XU 100M"
       },
       {
+        "id": "limited",
+        "name": "SKIN LIMITED"
+      },
+      {
         "id": "service",
         "name": "DỊCH VỤ"
       }

@@ -550,6 +550,16 @@ def create_app(data_dir=None, images_dir=None, testing=False):
         value['groups'] = {**defaults.get('groups', {}), **(raw.get('groups') or {})}
         if not isinstance(value.get('categories'), list) or not value['categories']:
             value['categories'] = defaults['categories']
+        # Expose the new dedicated group to both Admin and product validation.
+        # Stored categories and product assignments remain intact.
+        has_limited = any(
+            isinstance(category, dict) and (
+                re.search(r'\blimited\b', str(category.get('id', '')).replace('_', ' ').casefold())
+                or re.search(r'\blimited\b|giới[\s_-]+hạn|gioi[\s_-]+han', str(category.get('name', '')).casefold())
+            ) for category in value['categories']
+        )
+        if not has_limited and len(value['categories']) < 12:
+            value['categories'] = [*value['categories'], {'id': 'limited', 'name': 'SKIN LIMITED'}]
         if not isinstance(value.get('communityBoxes'), list):
             value['communityBoxes'] = defaults['communityBoxes']
         # Older installs kept the sample announcement inside SQLite. Update
