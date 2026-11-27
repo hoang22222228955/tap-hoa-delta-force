@@ -560,6 +560,16 @@ def create_app(data_dir=None, images_dir=None, testing=False):
         )
         if not has_limited and len(value['categories']) < 12:
             value['categories'] = [*value['categories'], {'id': 'limited', 'name': 'SKIN LIMITED'}]
+        has_valuation = any(
+            isinstance(category, dict) and re.search(
+                r'\bvaluation\b|\bdinh[\s_-]*gia\b|định[\s_-]*giá',
+                f"{category.get('id', '')} {category.get('name', '')}".casefold()
+            ) for category in value['categories']
+        )
+        if not has_valuation and len(value['categories']) < 12:
+            value['categories'] = [*value['categories'], {'id': 'valuation', 'name': 'ĐỊNH GIÁ TÀI KHOẢN'}]
+        if not isinstance(value.get('accountGroupCovers'), dict):
+            value['accountGroupCovers'] = {}
         if not isinstance(value.get('communityBoxes'), list):
             value['communityBoxes'] = defaults['communityBoxes']
         # Older installs kept the sample announcement inside SQLite. Update
@@ -680,6 +690,13 @@ def create_app(data_dir=None, images_dir=None, testing=False):
     @app.get('/community.html')
     @app.get('/market.html')
     @app.get('/kho-acc.html')
+    @app.get('/acc-xu.html')
+    @app.get('/acc-reg.html')
+    @app.get('/acc-tam-trung.html')
+    @app.get('/acc-tam-cao.html')
+    @app.get('/skin-limited.html')
+    @app.get('/dinh-gia-tai-khoan.html')
+    @app.get('/tat-ca-acc.html')
     @app.get('/dich-vu.html')
     @app.get('/giftcode.html')
     @app.get('/tin-tuc.html')
@@ -693,7 +710,9 @@ def create_app(data_dir=None, images_dir=None, testing=False):
             'community.html':'tin-tuc.html',
             'market.html':'kho-acc.html',
         }
-        allowed={'kho-acc.html','dich-vu.html','giftcode.html','tin-tuc.html'} | set(legacy_map)
+        allowed={'kho-acc.html','acc-xu.html','acc-reg.html','acc-tam-trung.html',
+                 'acc-tam-cao.html','skin-limited.html','dinh-gia-tai-khoan.html',
+                 'tat-ca-acc.html','dich-vu.html','giftcode.html','tin-tuc.html'} | set(legacy_map)
         if page not in allowed:
             raise APIError('Không tìm thấy trang.',404)
         return html_page(legacy_map.get(page,page))
@@ -854,6 +873,34 @@ def create_app(data_dir=None, images_dir=None, testing=False):
             db.execute('UPDATE settings SET value=? WHERE id=1',(json.dumps(current,ensure_ascii=False),))
         return jsonify(ok=True,type=media_type,image=image,video=video)
 
+    def validated_account_covers(value):
+        allowed = {'xu', 'reg', 'mid', 'high', 'limited', 'valuation'}
+        if not isinstance(value, dict) or len(value) > len(allowed) or set(value) - allowed:
+            raise APIError('Ảnh bìa chỉ dùng cho 6 mục trong kho acc.')
+        result = {}
+        for key, raw_image in value.items():
+            image = clean_text(raw_image, 'Ảnh bìa danh mục', 1000, False)
+            if not image:
+                continue
+            if re.fullmatch(r'assets/acc-groups/[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp)', image):
+                if not (PUBLIC_ROOT / image).is_file():
+                    raise APIError('Ảnh bìa mặc định không tồn tại.')
+                result[key] = image
+            else:
+                result[key] = validated_product_image(image, 'Ảnh bìa danh mục')
+        return result
+
+    @app.post('/api/admin/account-covers')
+    def save_account_covers():
+        covers = validated_account_covers(body().get('accountGroupCovers'))
+        with database(True) as db:
+            current = json.loads(db.execute('SELECT value FROM settings WHERE id=1').fetchone()[0])
+            current['accountGroupCovers'] = covers
+            db.execute('UPDATE settings SET value=? WHERE id=1', (json.dumps(current, ensure_ascii=False),))
+        with database() as db:
+            saved = settings(db).get('accountGroupCovers', {})
+        return jsonify(ok=True, accountGroupCovers=saved)
+
     @app.post('/api/admin/settings')
     def update_settings():
         d=body()
@@ -933,6 +980,7 @@ def create_app(data_dir=None, images_dir=None, testing=False):
         gift_image=None
         if 'giftHeroImage' in d:
             gift_image=validated_gift_image(d['giftHeroImage'])
+        account_covers = validated_account_covers(d['accountGroupCovers']) if 'accountGroupCovers' in d else None
         if not isinstance(value['heroAutoplay'],bool):
             raise APIError('Trạng thái tự chuyển ảnh không hợp lệ.')
         with database(True) as db:
@@ -940,6 +988,7 @@ def create_app(data_dir=None, images_dir=None, testing=False):
             # exported without a second database table. Preserve them when an
             # older Admin client saves general settings.
             current_settings=settings(db)
+            value['accountGroupCovers'] = account_covers if account_covers is not None else current_settings.get('accountGroupCovers', {})
             value['giftHeroImage']=gift_image if gift_image is not None else current_settings.get('giftHeroImage','')
             value['giftHeroType']=current_settings.get('giftHeroType','video')
             value['giftHeroVideo']=current_settings.get('giftHeroVideo','')

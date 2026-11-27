@@ -142,5 +142,5 @@ $('#settings-form').onsubmit=e=>{e.preventDefault();submit(e.currentTarget,null,
 $('#password-form').onsubmit=e=>{e.preventDefault();submit(e.currentTarget,null,async()=>{if($('#password-new').value!==$('#password-confirm').value)throw Error('Hai lần nhập mật khẩu mới chưa giống nhau.');await api('/api/admin/password','POST',{current:$('#password-current').value,new:$('#password-new').value});$('#password-form').reset();showLogin();await sessionInfo();toast('Đã đổi mật khẩu. Hãy đăng nhập lại.');})};
 (async()=>{try{const s=await sessionInfo();if(s.loggedIn){$('#login-screen').hidden=true;$('#app-screen').hidden=false;await refresh()}}catch(e){$('#login-error').textContent=e.message}})();
 </script><script>(()=>{const root=document.documentElement;try{root.dataset.theme=localStorage.getItem('delta-admin-theme')||'dark'}catch{}document.getElementById('admin-theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('delta-admin-theme',root.dataset.theme)}catch{}}})();</script><script src="assets/admin-upgrade.js"></script>
-<script src="assets/account-cover-admin.js?v=20261126-3"></script>
+<script src="assets/account-cover-admin.js?v=20261127-36"></script>
 </body></html>

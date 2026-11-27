@@ -90,7 +90,7 @@
   function coverFor(group, catalog) {
     const custom = String(catalog.settings?.accountGroupCovers?.[group.id] || '').trim();
     const valid = /^(?:https?:\/\/|\/?images\/|assets\/acc-groups\/)/i.test(custom);
-    return valid ? custom : window.DF_ACCOUNT_COVERS?.[group.id] || `assets/acc-groups/${group.image}`;
+    return valid ? custom.replace(/^images\//i, '/images/') : window.DF_ACCOUNT_COVERS?.[group.id] || `assets/acc-groups/${group.image}`;
   }
 
   function cardsMarkup(catalog, active, escapeHTML) {
