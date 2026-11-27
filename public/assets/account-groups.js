@@ -6,7 +6,7 @@
     { id: 'reg', name: 'Acc reg', cover: 'REG SKIN', tag: 'KHO SKIN ĐẶC VỤ', description: 'Tài khoản Reg Skin.', image: 'reg.jpg', href: 'acc-reg.html' },
     { id: 'mid', name: 'Acc tầm trung', cover: 'TẦM TRUNG', tag: 'CHUYÊN CHẾ ĐỘ OP', description: 'Tài khoản chế độ OP.', image: 'mid.jpg', href: 'acc-tam-trung.html' },
     { id: 'high', name: 'Acc tầm cao', cover: 'TẦM CAO', tag: 'PHÂN KHÚC 1M – 10M', description: 'Danh mục acc 1M–10M.', image: 'high.jpg', href: 'acc-tam-cao.html' },
-    { id: 'limited', name: 'Skin Limited', cover: 'LIMITED', tag: 'BỘ SƯU TẬP GIỚI HẠN', description: 'Tài khoản có skin giới hạn.', image: 'limited.jpg', href: 'skin-limited.html' },
+    { id: 'limited', name: 'Skin Limited', cover: 'LIMITED', tag: 'BỘ SƯU TẬP GIỚI HẠN', description: 'Xem chung kho acc tầm trung.', image: 'limited.jpg', href: 'acc-tam-trung.html', targetGroup: 'mid' },
     { id: 'valuation', name: 'Định giá tài khoản', cover: 'ĐỊNH GIÁ', tag: 'TƯ VẤN CÙNG SHOP', description: 'Trao đổi và định giá tài khoản.', image: 'valuation.jpg', href: 'dinh-gia-tai-khoan.html' }
   ]);
 
@@ -95,7 +95,9 @@
 
   function cardsMarkup(catalog, active, escapeHTML) {
     const { counts } = summary(catalog);
-    return groups.map(group => `<a class="acc-group acc-group--${group.id}${catalog.settings?.accountGroupCovers?.[group.id] ? ' acc-group--custom' : ''}" href="${group.href}" data-account-group-link="${group.id}" aria-label="${escapeHTML(group.name)}, ${counts[group.id]} tài khoản">
+    return groups.map(group => {
+      const count = counts[group.targetGroup || group.id];
+      return `<a class="acc-group acc-group--${group.id}${catalog.settings?.accountGroupCovers?.[group.id] ? ' acc-group--custom' : ''}" href="${group.href}" data-account-group-link="${group.id}" aria-label="${escapeHTML(group.name)}, ${count} tài khoản">
       <span class="acc-group-art" aria-hidden="true">
         <img src="${escapeHTML(coverFor(group, catalog))}" alt="" width="700" height="400" decoding="async">
         <span class="acc-group-watermark">DELTA FORCE</span>
@@ -104,9 +106,10 @@
       <span class="acc-group-content">
         <span class="acc-group-name">${escapeHTML(group.name)}</span>
         <span class="acc-group-description">${escapeHTML(group.description)}</span>
-        <span class="acc-group-footer"><span class="acc-group-count"><b>${counts[group.id].toLocaleString('vi-VN')}</b> tài khoản</span><span class="acc-group-action">Xem acc</span></span>
+        <span class="acc-group-footer"><span class="acc-group-count"><b>${count.toLocaleString('vi-VN')}</b> tài khoản</span><span class="acc-group-action">Xem acc</span></span>
       </span>
-    </a>`).join('');
+    </a>`;
+    }).join('');
   }
 
   window.DFAccountGroups = Object.freeze({ groups, normalize, groupFor, isValuation, visibleProducts, summary, resolveGroup, pageFor, filter, matchesSearch, xuCategories, coverFor, cardsMarkup });
