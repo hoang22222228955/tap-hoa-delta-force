@@ -2798,3 +2798,33 @@ html[data-theme="light"] .df-page {
   position: relative;
   z-index: 1;
 }
+
+/* Desktop product gallery — preserve the separate phone layout. */
+@media (width > 767px) and ((width > 960px) or (height > 540px) or (not (pointer: coarse))) {
+  .df-page #product-modal[open] { width: min(1160px, calc(100% - 40px)); max-width: none; max-height: calc(100dvh - 40px); grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); align-items: stretch; overflow: auto; overscroll-behavior: contain; border-radius: 8px; border-color: #35ed9b45; }
+  .df-page #product-modal .modal-product-art { display: flex; flex-direction: column; justify-content: center; align-items: stretch; min-width: 0; min-height: 0; padding: 18px; background: #07171d; border-right: 1px solid #35ed9b35; }
+  .df-page #product-modal .modal-product-art::before,
+  .df-page #product-modal .modal-product-art::after { content: none; display: none; }
+  .df-page #product-modal .modal-gallery-shell { display: flex; flex-direction: column; gap: 12px; width: 100%; min-width: 0; }
+  .df-page #product-modal .modal-gallery-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; position: relative; }
+  .df-page #product-modal .modal-gallery-meta { grid-area: 1 / 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #b5d4cc; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  .df-page #product-modal .modal-gallery-meta span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .df-page #product-modal .modal-gallery-meta strong { flex: none; white-space: nowrap; color: #ffd064; font-variant-numeric: tabular-nums; }
+  .df-page #product-modal .modal-gallery-main { grid-area: 2 / 1; display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; max-height: min(56dvh, 520px); min-width: 0; object-fit: contain; object-position: center; background: #03090c; border: 1px solid #35ed9b45; border-radius: 5px; }
+  .df-page #product-modal .modal-gallery-nav { grid-area: 2 / 1; z-index: 2; position: relative; align-self: center; display: grid; place-items: center; width: 38px; height: 48px; margin: 0 8px; padding: 0; border: 1px solid #35ed9b65; border-radius: 5px; color: #effff8; background: #07171de8; font: 400 30px/1 Arial, sans-serif; }
+  .df-page #product-modal .modal-gallery-prev { justify-self: start; }
+  .df-page #product-modal .modal-gallery-next { justify-self: end; }
+  .df-page #product-modal .modal-gallery-nav:hover { border-color: #35ed9b; background: #133a32; }
+  .df-page #product-modal .modal-gallery-nav:disabled { display: none; }
+  .df-page #product-modal .modal-gallery-strip { display: flex; gap: 8px; width: 100%; min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 2px 6px; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #367364 #07171d; }
+  .df-page #product-modal .modal-gallery-strip:not(:has(.modal-gallery-thumb:nth-child(2))) { display: none; }
+  .df-page #product-modal .modal-gallery-thumb { flex: 0 0 98px; width: 98px; height: 66px; min-width: 0; padding: 2px; overflow: hidden; border: 1px solid #477367; border-radius: 4px; background: #071116; opacity: .72; }
+  .df-page #product-modal .modal-gallery-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .df-page #product-modal .modal-gallery-thumb:hover,
+  .df-page #product-modal .modal-gallery-thumb.is-current { opacity: 1; border-color: #35ed9b; }
+  .df-page #product-modal .modal-gallery-thumb.is-current { box-shadow: 0 0 0 1px #35ed9b; }
+  .df-page #product-modal .modal-gallery-empty { display: grid; place-items: center; min-height: 220px; color: #b5d4cc; font-size: 14px; }
+  .df-page #product-modal .modal-content { min-width: 0; padding: 46px 24px 24px; align-self: center; overflow-wrap: anywhere; }
+  .df-page #product-modal .modal-content h2 { font-size: clamp(22px, 2.1vw, 29px); line-height: 1.2; }
+  .df-page #product-modal .modal-close { top: 10px; right: 10px; z-index: 5; }
+}
